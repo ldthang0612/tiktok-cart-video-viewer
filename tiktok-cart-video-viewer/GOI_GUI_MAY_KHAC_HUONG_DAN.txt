@@ -1,15 +1,15 @@
 TikTok Cart Video Viewer v1.0.7
 
-Cach cai tren may khac:
+Cách cài trên máy khác:
 
-1. Giai nen file TikTok-Cart-Video-Viewer-v1.0.7.zip ra mot thu muc rieng.
-2. Mo Chrome va vao chrome://extensions.
-3. Bat Developer mode.
-4. Bam Load unpacked.
-5. Chon dung thu muc vua giai nen, noi co file manifest.json.
-6. Mo TikTok, reload trang video, bam nut "Video gio hang".
+1. Giải nén file TikTok-Cart-Video-Viewer-v1.0.7.zip ra một thư mục riêng.
+2. Mở Chrome và vào chrome://extensions.
+3. Bật Developer mode.
+4. Bấm Load unpacked.
+5. Chọn đúng thư mục vừa giải nén, nơi có file manifest.json.
+6. Mở TikTok, reload trang video, bấm nút "Video giỏ hàng".
 
-Luu y:
-- Khong chon file zip truc tiep trong Chrome. Phai giai nen truoc.
-- Neu Chrome hoi quyen truy cap tiktok.com va tikwm.com thi chon chap nhan.
-- File .crx thuong bi Chrome chan neu khong cai tu Chrome Web Store, nen cach on dinh nhat la Load unpacked.
+Lưu ý:
+- Không chọn file zip trực tiếp trong Chrome. Phải giải nén trước.
+- Nếu Chrome hỏi quyền truy cập tiktok.com và tikwm.com thì chọn chấp nhận.
+- File .crx thường bị Chrome chặn nếu không cài từ Chrome Web Store, nên cách ổn định nhất là Load unpacked.

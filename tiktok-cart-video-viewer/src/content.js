@@ -334,7 +334,7 @@
       adInvited: Boolean(commerceInfo.auction_ad_invited),
       promotable: Boolean(commerceInfo.adv_promotable),
       productCount: shopAnchors.length,
-      revenueStatus: "Doanh thu affiliate/GMV khong duoc TikTok cong khai qua web/API cong khai.",
+      revenueStatus: "Doanh thu affiliate/GMV không được TikTok công khai qua web/API công khai.",
       revenueEstimate: null
     };
   }
@@ -604,7 +604,7 @@
       commerce: {
         isEcVideo: true,
         isAd: false,
-        revenueStatus: "Doanh thu affiliate/GMV khong duoc TikTok cong khai qua web/API cong khai.",
+        revenueStatus: "Doanh thu affiliate/GMV không được TikTok công khai qua web/API công khai.",
         revenueEstimate: null
       },
       visible: true,
@@ -705,7 +705,7 @@
     button.id = "ttcv-floating-button";
     button.className = "ttcv-floating-button";
     button.type = "button";
-    button.innerHTML = `<span>Video gio hang</span><span class="ttcv-count">0</span>`;
+    button.innerHTML = `<span>Video giỏ hàng</span><span class="ttcv-count">0</span>`;
     button.addEventListener("click", () => {
       document.getElementById("ttcv-panel")?.classList.toggle("ttcv-open");
     });
@@ -715,10 +715,10 @@
     panel.className = "ttcv-panel";
     panel.innerHTML = `
       <div class="ttcv-panel-header">
-        <div class="ttcv-panel-title">Video TikTok co gio hang</div>
+        <div class="ttcv-panel-title">Video TikTok có giỏ hàng</div>
         <div class="ttcv-panel-tools">
-          <button class="ttcv-panel-reset" type="button" title="Dua ve vung video den">Vi tri</button>
-          <button class="ttcv-panel-close" type="button" aria-label="Dong">x</button>
+          <button class="ttcv-panel-reset" type="button" title="Đưa về vùng video đen">Vị trí</button>
+          <button class="ttcv-panel-close" type="button" aria-label="Đóng">x</button>
         </div>
       </div>
       <div class="ttcv-player" hidden></div>
@@ -753,7 +753,7 @@
     if (!list) return;
 
     if (STATE.videos.length === 0) {
-      list.innerHTML = `<div class="ttcv-empty">Chua phat hien video TikTok Shop/gio hang tren trang nay. Hay cuon feed de TikTok tai them video.</div>`;
+      list.innerHTML = `<div class="ttcv-empty">Chưa phát hiện video TikTok Shop/giỏ hàng trên trang này. Hãy cuộn feed để TikTok tải thêm video.</div>`;
       renderPanelPlayer(null);
       return;
     }
@@ -790,11 +790,11 @@
 
       const meta = document.createElement("div");
       meta.className = "ttcv-item-meta";
-      meta.textContent = [item.author, item.visible ? "dang hien" : "da tai"].filter(Boolean).join(" - ");
+      meta.textContent = [item.author, item.visible ? "đang hiện" : "đã tải"].filter(Boolean).join(" - ");
 
       const products = document.createElement("div");
       products.className = "ttcv-products";
-      products.textContent = `${item.products.length || 1} tin hieu gio hang/san pham`;
+      products.textContent = `${item.products.length || 1} tín hiệu giỏ hàng/sản phẩm`;
 
       const actions = document.createElement("div");
       actions.className = "ttcv-item-actions";
@@ -802,7 +802,7 @@
       const playButton = document.createElement("button");
       playButton.className = "ttcv-action";
       playButton.type = "button";
-      playButton.textContent = "Phat video";
+      playButton.textContent = "Phát video";
       playButton.addEventListener("click", (event) => {
         event.stopPropagation();
         renderPanelPlayer(item, { autoplay: true });
@@ -811,7 +811,7 @@
       const pageButton = document.createElement("button");
       pageButton.className = "ttcv-action ttcv-secondary";
       pageButton.type = "button";
-      pageButton.textContent = "Xem tren trang";
+      pageButton.textContent = "Xem trên trang";
       pageButton.addEventListener("click", (event) => {
         event.stopPropagation();
         focusVideo(item.id);
@@ -859,7 +859,7 @@
     });
 
     if (!response?.ok || !response.source) {
-      throw new Error(response?.error || "Khong lay duoc nguon video");
+      throw new Error(response?.error || "Không lấy được nguồn video");
     }
 
     const resolved = {
@@ -920,7 +920,7 @@
   }
 
   function formatBoolean(value) {
-    return value ? "Co" : "Khong";
+    return value ? "Có" : "Không";
   }
 
   function renderAnalytics(item) {
@@ -929,12 +929,12 @@
 
     const stats = item.stats || {};
     const metrics = [
-      ["Luot xem", stats.views],
+      ["Lượt xem", stats.views],
       ["Tym", stats.likes],
       ["Share", stats.shares],
       ["Luu", stats.saves],
-      ["Binh luan", stats.comments],
-      ["Tai xuong", stats.downloads]
+      ["Bình luận", stats.comments],
+      ["Tải xuống", stats.downloads]
     ];
 
     const metricGrid = document.createElement("div");
@@ -956,9 +956,9 @@
 
     const rows = [
       ["Video Shop", formatBoolean(commerce.isEcVideo || item.products?.length)],
-      ["Dang can ads", commerce.isAd ? "Co dau hieu ads" : "Chua thay dau hieu ads cong khai"],
+      ["Đang cắn ads", commerce.isAd ? "Có dấu hiệu ads" : "Chưa thấy dấu hiệu ads công khai"],
       ["Shop/anchor", commerce.shopTag || commerce.adsShopTag || (item.products?.length ? "TikTok Shop" : "-")],
-      ["Doanh thu", commerce.revenueEstimate ? formatMetric(commerce.revenueEstimate) : "Khong co du lieu cong khai"]
+      ["Doanh thu", commerce.revenueEstimate ? formatMetric(commerce.revenueEstimate) : "Không có dữ liệu công khai"]
     ];
 
     rows.forEach(([label, value]) => {
@@ -974,7 +974,7 @@
 
     const note = document.createElement("p");
     note.className = "ttcv-commerce-note";
-    note.textContent = commerce.revenueStatus || "Doanh thu that can quyen seller/affiliate TikTok Shop; web cong khai khong tra so don, hoa hong hoac GMV.";
+    note.textContent = commerce.revenueStatus || "Doanh thu thật cần quyền seller/affiliate TikTok Shop; web công khai không trả số đơn, hoa hồng hoặc GMV.";
     commerceBox.append(note);
 
     wrapper.append(metricGrid, commerceBox);
@@ -1019,7 +1019,7 @@
     if (!options.skipResolve) {
       const loading = document.createElement("div");
       loading.className = "ttcv-player-message";
-      loading.textContent = "Dang lay nguon video MP4...";
+      loading.textContent = "Đang lấy nguồn video MP4...";
       player.append(title, loading);
 
       resolveExternalSource(item)
@@ -1040,12 +1040,12 @@
     const wrapper = document.createElement("div");
     const message = document.createElement("div");
     message.className = "ttcv-player-message";
-    message.textContent = errorText || "TikTok khong cung cap nguon video cho panel. Bam nut duoi de phat video tren trang.";
+    message.textContent = errorText || "TikTok không cung cấp nguồn video cho panel. Bấm nút dưới để phát video trên trang.";
 
     const playOnPage = document.createElement("button");
     playOnPage.className = "ttcv-player-button";
     playOnPage.type = "button";
-    playOnPage.textContent = "Phat tren trang";
+    playOnPage.textContent = "Phát trên trang";
     playOnPage.addEventListener("click", () => focusVideo(item.id));
 
     wrapper.append(message, playOnPage);

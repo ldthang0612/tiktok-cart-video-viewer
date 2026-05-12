@@ -95,7 +95,7 @@ function buildCommerceSummary(data) {
     adInvited: Boolean(commerceInfo.auction_ad_invited),
     promotable: Boolean(commerceInfo.adv_promotable),
     productCount: shopAnchors.length,
-    revenueStatus: "Doanh thu affiliate/GMV khong duoc TikTok cong khai qua web/API cong khai.",
+    revenueStatus: "Doanh thu affiliate/GMV không được TikTok công khai qua web/API công khai.",
     revenueEstimate: null
   };
 }

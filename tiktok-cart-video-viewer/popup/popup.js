@@ -22,7 +22,7 @@ function isTikTokTab(tab) {
 async function sendToActiveTab(message) {
   const tab = await getActiveTab();
   if (!isTikTokTab(tab)) {
-    throw new Error("Hay mo mot trang TikTok truoc.");
+    throw new Error("Hãy mở một trang TikTok trước.");
   }
 
   try {
@@ -52,7 +52,7 @@ function renderVideos(videos) {
   listEl.innerHTML = "";
 
   if (!videos.length) {
-    renderEmpty("Chua phat hien video co gio hang. Hay cuon TikTok de tai them video, roi bam quet lai.");
+    renderEmpty("Chưa phát hiện video có giỏ hàng. Hãy cuộn TikTok để tải thêm video, rồi bấm quét lại.");
     return;
   }
 
@@ -70,8 +70,8 @@ function renderVideos(videos) {
     }
 
     title.textContent = video.title || "TikTok video";
-    meta.textContent = [video.author, video.visible ? "dang hien tren trang" : "da tai trong trang"].filter(Boolean).join(" - ");
-    products.textContent = `${video.products?.length || 1} tin hieu gio hang/san pham`;
+    meta.textContent = [video.author, video.visible ? "đang hiện trên trang" : "đã tải trong trang"].filter(Boolean).join(" - ");
+    products.textContent = `${video.products?.length || 1} tín hiệu giỏ hàng/sản phẩm`;
     open.href = video.url;
     focus.addEventListener("click", async () => {
       await sendToActiveTab({ type: "TTCV_FOCUS_VIDEO", id: video.id });
@@ -83,15 +83,15 @@ function renderVideos(videos) {
 }
 
 async function refresh() {
-  statusEl.textContent = "Dang quet trang TikTok hien tai...";
+  statusEl.textContent = "Đang quét trang TikTok hiện tại...";
   try {
     const response = await sendToActiveTab({ type: "TTCV_GET_VIDEOS" });
     const videos = response?.videos || [];
-    statusEl.textContent = `Phat hien ${videos.length} video co gio hang.`;
+    statusEl.textContent = `Phát hiện ${videos.length} video có giỏ hàng.`;
     renderVideos(videos);
   } catch (error) {
-    statusEl.textContent = "Chua ket noi duoc voi trang TikTok.";
-    renderEmpty(error.message || "Mo TikTok va tai lai trang sau khi cai extension.");
+    statusEl.textContent = "Chưa kết nối được với trang TikTok.";
+    renderEmpty(error.message || "Mở TikTok và tải lại trang sau khi cài extension.");
   }
 }
 
