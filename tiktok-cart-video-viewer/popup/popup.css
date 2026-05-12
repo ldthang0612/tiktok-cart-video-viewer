@@ -1,0 +1,161 @@
+:root {
+  color-scheme: dark;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #121316;
+  color: #f6f7f9;
+  margin: 0;
+  width: 390px;
+}
+
+.header {
+  align-items: flex-start;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 14px;
+}
+
+h1 {
+  font-size: 18px;
+  line-height: 1.2;
+  margin: 0 0 5px;
+}
+
+p {
+  margin: 0;
+}
+
+#status {
+  color: rgba(246, 247, 249, 0.68);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.icon-button {
+  align-items: center;
+  background: #23262d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  height: 36px;
+  justify-content: center;
+  width: 36px;
+}
+
+.icon-button:hover {
+  background: #2f333c;
+}
+
+.icon-button svg {
+  fill: currentColor;
+  height: 18px;
+  width: 18px;
+}
+
+.controls {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+}
+
+.toggle {
+  align-items: center;
+  color: rgba(246, 247, 249, 0.88);
+  display: flex;
+  font-size: 13px;
+  gap: 9px;
+}
+
+.toggle input {
+  accent-color: #00d6a3;
+  height: 16px;
+  width: 16px;
+}
+
+.list {
+  max-height: 500px;
+  overflow: auto;
+  padding: 0 10px 12px;
+}
+
+.empty {
+  color: rgba(246, 247, 249, 0.72);
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 18px 6px 20px;
+}
+
+.video-card {
+  background: #1b1d23;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 78px 1fr;
+  margin-bottom: 10px;
+  padding: 9px;
+}
+
+.thumb {
+  background: #06070a;
+  border-radius: 6px;
+  height: 106px;
+  object-fit: cover;
+  width: 78px;
+}
+
+.video-body {
+  min-width: 0;
+}
+
+h2 {
+  font-size: 13px;
+  line-height: 1.35;
+  margin: 0 0 5px;
+  max-height: 54px;
+  overflow: hidden;
+}
+
+.meta,
+.products {
+  color: rgba(246, 247, 249, 0.68);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.products {
+  color: #00d6a3;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.actions button,
+.actions a {
+  background: #2a2e36;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 8px 10px;
+  text-decoration: none;
+}
+
+.actions button:hover,
+.actions a:hover {
+  background: #373c46;
+}

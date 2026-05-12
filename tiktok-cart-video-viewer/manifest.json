@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "TikTok Cart Video Viewer",
+  "description": "Detects TikTok videos that include TikTok Shop/cart product links and lets you view them from a compact panel.",
+  "version": "1.0.11",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.tiktok.com/*",
+    "https://*.tiktok.com/*",
+    "https://www.tikwm.com/*"
+  ],
+  "action": {
+    "default_title": "TikTok Cart Videos",
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.tiktok.com/*",
+        "https://*.tiktok.com/*"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

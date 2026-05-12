@@ -1,0 +1,15 @@
+TikTok Cart Video Viewer v1.0.7
+
+Cach cai tren may khac:
+
+1. Giai nen file TikTok-Cart-Video-Viewer-v1.0.7.zip ra mot thu muc rieng.
+2. Mo Chrome va vao chrome://extensions.
+3. Bat Developer mode.
+4. Bam Load unpacked.
+5. Chon dung thu muc vua giai nen, noi co file manifest.json.
+6. Mo TikTok, reload trang video, bam nut "Video gio hang".
+
+Luu y:
+- Khong chon file zip truc tiep trong Chrome. Phai giai nen truoc.
+- Neu Chrome hoi quyen truy cap tiktok.com va tikwm.com thi chon chap nhan.
+- File .crx thuong bi Chrome chan neu khong cai tu Chrome Web Store, nen cach on dinh nhat la Load unpacked.
